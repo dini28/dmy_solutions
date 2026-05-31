@@ -7,6 +7,7 @@
     --about-text-dark: #52525b;
     --about-border: rgba(255, 255, 255, 0.05);
     --about-accent: #22c55e;
+    --about-icon-bg: rgba(255, 255, 255, 0.05);
 }
 
 /* About Section */
@@ -180,7 +181,7 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--about-icon-bg);
     border-radius: 8px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

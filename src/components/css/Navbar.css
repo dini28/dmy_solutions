@@ -8,6 +8,8 @@
     --primary-text: #ffffff;
     --secondary-text: #a1a1aa;
     --border-color: rgba(255, 255, 255, 0.08);
+    --navbar-scrolled-rgb: 10, 10, 10;
+    --navbar-mobile-bg: rgba(10, 10, 10, 0.98);
 }
 
 /* Navbar Base */
@@ -27,14 +29,14 @@
 /* Scrolled State */
 .navbar.scrolled {
     height: var(--navbar-height-scrolled);
-    background: rgba(10, 10, 10, 0.95);
+    background: rgba(var(--navbar-scrolled-rgb), 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
 }
 
 @supports (backdrop-filter: blur(12px)) {
     .navbar.scrolled {
-        background: rgba(10, 10, 10, 0.8);
+        background: rgba(var(--navbar-scrolled-rgb), 0.8);
     }
 }
 
@@ -247,7 +249,7 @@
         left: 0;
         right: 0;
         height: calc(100vh - var(--navbar-height));
-        background: rgba(10, 10, 10, 0.98);
+        background: var(--navbar-mobile-bg);
         backdrop-filter: blur(20px);
         flex-direction: column;
         justify-content: flex-start;
@@ -299,4 +301,45 @@
         font-size: 0.8rem;
         padding: 3px 6px;
     }
+}
+
+/* Theme Toggle Button Styling */
+.btn-theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--primary-text);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+.btn-theme-toggle:hover {
+    border-color: var(--primary-text);
+    background: rgba(var(--navbar-scrolled-rgb), 0.08);
+    transform: scale(1.05);
+}
+
+.btn-theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-theme-toggle:hover svg {
+    transform: rotate(30deg) scale(1.1);
+}
+
+.btn-theme-toggle:focus-visible {
+    outline: 2px solid var(--primary-text);
+    outline-offset: 4px;
 }

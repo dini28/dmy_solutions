@@ -8,6 +8,10 @@
     --hero-border: #333;
     --hero-card-bg: #111;
     --hero-card-header: #1a1a1a;
+    --grid-color: rgba(255, 255, 255, 0.03);
+    --hero-btn-bg: var(--hero-text);
+    --hero-btn-text: #000000;
+    --hero-btn-hover: #e4e4e7;
 }
 
 /* Hero Container */
@@ -37,8 +41,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
     background-size: 40px 40px;
     mask-image: radial-gradient(circle at 50% 50%, black, transparent 90%);
     pointer-events: none;
@@ -133,8 +137,8 @@ h1 {
 }
 
 .btn-main {
-    background: var(--hero-text);
-    color: #000;
+    background: var(--hero-btn-bg);
+    color: var(--hero-btn-text);
     padding: 14px 32px;
     border-radius: 8px;
     font-weight: 600;
@@ -147,7 +151,7 @@ h1 {
 }
 
 .btn-main:hover {
-    background: #e4e4e7;
+    background: var(--hero-btn-hover);
     box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
 }
 

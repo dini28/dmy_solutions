@@ -10,6 +10,9 @@
     --contact-border-focus: #ffffff;
     --contact-accent: #22c55e;
     --contact-error: #ef4444;
+    --contact-btn-bg: var(--contact-text);
+    --contact-btn-text: #000000;
+    --contact-placeholder: #3f3f46;
 }
 
 .contact-section {
@@ -126,7 +129,7 @@
 
 .input-group input::placeholder,
 .input-group textarea::placeholder {
-    color: #3f3f46;
+    color: var(--contact-placeholder);
 }
 
 .error-message {
@@ -136,8 +139,8 @@
 }
 
 .submit-btn {
-    background: var(--contact-text);
-    color: #000;
+    background: var(--contact-btn-bg);
+    color: var(--contact-btn-text);
     border: none;
     padding: 16px 32px;
     border-radius: 8px;

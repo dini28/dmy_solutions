@@ -3,3 +3,104 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+/* Global Transition System for Theme Toggling */
+html, body {
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Variables Override */
+html[data-theme="light"] {
+    /* Navbar variables */
+    --primary-bg: #ffffff;
+    --primary-text: #09090b;
+    --secondary-text: #71717a;
+    --border-color: rgba(9, 9, 11, 0.08);
+    --navbar-scrolled-rgb: 255, 255, 255;
+    --navbar-mobile-bg: rgba(255, 255, 255, 0.98);
+
+    /* Hero variables */
+    --hero-bg: #f8fafc;
+    --hero-text: #0f172a;
+    --hero-text-muted: #475569;
+    --hero-border: #e2e8f0;
+    --hero-card-bg: #ffffff;
+    --hero-card-header: #f1f5f9;
+    --grid-color: rgba(0, 0, 0, 0.03);
+    --hero-btn-bg: #0f172a;
+    --hero-btn-text: #ffffff;
+    --hero-btn-hover: #1e293b;
+
+    /* About variables */
+    --about-bg: #ffffff;
+    --about-text: #0f172a;
+    --about-text-muted: #475569;
+    --about-text-dark: #94a3b8;
+    --about-border: #e2e8f0;
+    --about-icon-bg: rgba(0, 0, 0, 0.05);
+
+    /* Services variables */
+    --services-bg: #f8fafc;
+    --services-card-bg: #ffffff;
+    --services-card-hover: #f1f5f9;
+    --services-text: #0f172a;
+    --services-text-muted: #475569;
+    --services-text-dark: #94a3b8;
+    --services-border: rgba(15, 23, 42, 0.06);
+    --services-border-hover: rgba(15, 23, 42, 0.12);
+    --services-icon-bg: #f1f5f9;
+    --services-tag-bg: rgba(0, 0, 0, 0.03);
+    --services-tag-border: rgba(0, 0, 0, 0.05);
+    --services-shadow: rgba(0, 0, 0, 0.05);
+
+    /* Process variables */
+    --process-bg: #ffffff;
+    --process-card-bg: #f8fafc;
+    --process-text: #0f172a;
+    --process-text-muted: #475569;
+    --process-text-dark: #94a3b8;
+    --process-border: rgba(15, 23, 42, 0.06);
+    --process-label-bg: rgba(0, 0, 0, 0.05);
+
+    /* Pricing variables */
+    --pricing-bg: #ffffff;
+    --pricing-card-bg: rgba(248, 250, 252, 0.8);
+    --pricing-card-highlighted: rgba(240, 253, 244, 0.75);
+    --pricing-text: #0f172a;
+    --pricing-text-muted: #475569;
+    --pricing-text-dark: #94a3b8;
+    --pricing-border: rgba(15, 23, 42, 0.06);
+    --pricing-border-hover: rgba(34, 197, 94, 0.5);
+    --pricing-cyber-glow: rgba(34, 197, 94, 0.08);
+    --pricing-grid-color: rgba(0, 0, 0, 0.02);
+    --pricing-toggle-bg: rgba(0, 0, 0, 0.03);
+    --pricing-toggle-border: rgba(0, 0, 0, 0.08);
+    --pricing-spec-bg: rgba(0, 0, 0, 0.02);
+    --pricing-btn-bg: #0f172a;
+    --pricing-btn-text: #ffffff;
+
+    /* Contact variables */
+    --contact-bg: #f8fafc;
+    --contact-card-bg: #ffffff;
+    --contact-text: #0f172a;
+    --contact-text-muted: #475569;
+    --contact-text-dark: #94a3b8;
+    --contact-border: #e2e8f0;
+    --contact-border-focus: #0f172a;
+    --contact-btn-bg: #0f172a;
+    --contact-btn-text: #ffffff;
+    --contact-placeholder: #a1a1aa;
+
+    /* Footer variables */
+    --footer-bg: #ffffff;
+    --footer-text: #0f172a;
+    --footer-text-muted: #475569;
+    --footer-text-dark: #94a3b8;
+    --footer-border: rgba(15, 23, 42, 0.06);
+    --footer-hover-bg: rgba(15, 23, 42, 0.04);
+    --logo-bg: #0f172a;
+    --logo-text-color: #ffffff;
+}

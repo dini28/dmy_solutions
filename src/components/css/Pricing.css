@@ -12,6 +12,12 @@
     --pricing-accent: #22c55e;
     --pricing-gradient: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
     --pricing-cyber-glow: rgba(34, 197, 94, 0.15);
+    --pricing-grid-color: rgba(255, 255, 255, 0.02);
+    --pricing-toggle-bg: rgba(255, 255, 255, 0.03);
+    --pricing-toggle-border: rgba(255, 255, 255, 0.08);
+    --pricing-spec-bg: rgba(255, 255, 255, 0.02);
+    --pricing-btn-bg: var(--pricing-text);
+    --pricing-btn-text: #000000;
 }
 
 .pricing-section {
@@ -32,8 +38,8 @@
     width: 100%;
     height: 100%;
     background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        linear-gradient(var(--pricing-grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--pricing-grid-color) 1px, transparent 1px);
     background-size: 50px 50px;
     pointer-events: none;
     mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
@@ -116,8 +122,8 @@
 .model-toggle-container {
     display: inline-flex;
     position: relative;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--pricing-toggle-bg);
+    border: 1px solid var(--pricing-toggle-border);
     padding: 4px;
     border-radius: 9999px;
     margin-top: 2.5rem;
@@ -342,7 +348,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 0.75rem;
     padding: 1.25rem;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--pricing-spec-bg);
     border-radius: 12px;
     border: 1px solid var(--pricing-border);
 }
@@ -385,8 +391,8 @@
 }
 
 .cta-button.primary {
-    background: var(--pricing-text);
-    color: #000;
+    background: var(--pricing-btn-bg);
+    color: var(--pricing-btn-text);
 }
 
 .cta-button.primary:hover {
