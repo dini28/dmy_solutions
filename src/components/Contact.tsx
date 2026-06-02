@@ -87,7 +87,7 @@ const Contact = () => {
             setErrors({});
 
             setTimeout(() => setSubmitStatus(null), 5000);
-        } catch (error) {
+        } catch {
             setSubmitStatus('error');
             setTimeout(() => setSubmitStatus(null), 5000);
         } finally {

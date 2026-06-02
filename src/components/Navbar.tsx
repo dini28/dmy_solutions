@@ -5,7 +5,6 @@ import './css/Navbar.css';
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState('home');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     
     // Theme state initialized from localStorage
@@ -42,17 +41,12 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Update active section for router links
+    // Derive active section directly from location pathname for router links
     const location = useLocation();
-    useEffect(() => {
-        if (location.pathname === '/') setActiveSection('home');
-        else if (location.pathname === '/about') setActiveSection('about');
-        else if (location.pathname === '/services') setActiveSection('services');
-        else if (location.pathname === '/process') setActiveSection('process');
-    }, [location]);
+    const activeSection = location.pathname === '/' ? 'home' : location.pathname.substring(1);
 
     // Fixed scroll calculation
-    const scrollToSection = (id: any) => {
+    const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
         if (element) {
             const offset = 80;
@@ -70,8 +64,9 @@ const Navbar = () => {
 
     // Close mobile menu when clicking outside
     useEffect(() => {
-        const handleClickOutside = (e: any) => {
-            if (mobileMenuOpen && !e.target.closest('.navbar')) {
+        const handleClickOutside = (e: MouseEvent) => {
+            const target = e.target as HTMLElement;
+            if (mobileMenuOpen && !target.closest('.navbar')) {
                 setMobileMenuOpen(false);
             }
         };
@@ -101,7 +96,7 @@ const Navbar = () => {
                     onClick={() => scrollToSection('home')}
                     aria-label="Return to home"
                 >
-                    <span className="logo-accent">Yaveta</span>
+                    <span className="logo-accent">DMY</span>
                     <span className="logo-text">SOLUTIONS</span>
                 </button>
 
