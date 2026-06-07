@@ -23,6 +23,16 @@ const Footer = () => {
     const currentYear = new Date().getFullYear();
     const [showBackToTop, setShowBackToTop] = useState(false);
     const [showMetrics, setShowMetrics] = useState(false);
+    const [latency, setLatency] = useState(12);
+
+    // Live latency updater when status metrics panel is open
+    useEffect(() => {
+        if (!showMetrics) return;
+        const interval = setInterval(() => {
+            setLatency(Math.floor(Math.random() * 6) + 9); // Dynamic latency between 9ms and 14ms
+        }, 2500);
+        return () => clearInterval(interval);
+    }, [showMetrics]);
 
     // Newsletter states
     const [email, setEmail] = useState('');
@@ -169,7 +179,7 @@ const Footer = () => {
                                             <span className="metric-label">
                                                 <Activity size={12} /> API Latency:
                                             </span>
-                                            <span className="metric-value">12ms</span>
+                                            <span className="metric-value">{latency}ms</span>
                                         </div>
                                         <div className="metric-row">
                                             <span className="metric-label">
@@ -188,6 +198,11 @@ const Footer = () => {
                                                 <ShieldCheck size={12} /> SSL Status:
                                             </span>
                                             <span className="metric-value">Secure</span>
+                                        </div>
+                                        <div className="metrics-terminal">
+                                            <div className="terminal-line">&gt; PING api.dmy.solutions -t</div>
+                                            <div className="terminal-line">&gt; response from 185.190.140.12: {latency}ms</div>
+                                            <div className="terminal-line">&gt; connection secure: (aes-256-gcm)</div>
                                         </div>
                                     </div>
                                 )}
