@@ -8,6 +8,7 @@
     --about-border: rgba(255, 255, 255, 0.05);
     --about-accent: #22c55e;
     --about-icon-bg: rgba(255, 255, 255, 0.05);
+    --about-icon-hover-bg: rgba(255, 255, 255, 0.1);
 }
 
 /* About Section */
@@ -187,7 +188,7 @@
 }
 
 .spec-item:hover .icon-wrapper {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--about-icon-hover-bg);
     transform: scale(1.1) rotate(5deg);
 }
 

@@ -91,14 +91,20 @@ const Navbar = () => {
         <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
             <div className="navbar-container">
                 {/* Brand Logo - Left */}
-                <button
+                <Link
+                    to="/"
                     className="logo"
-                    onClick={() => scrollToSection('home')}
+                    onClick={(e) => {
+                        if (location.pathname === '/') {
+                            e.preventDefault();
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    }}
                     aria-label="Return to home"
                 >
                     <span className="logo-accent">DMY</span>
                     <span className="logo-text">SOLUTIONS</span>
-                </button>
+                </Link>
 
                 {/* Navigation Links - Center */}
                 <div className={`nav-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>

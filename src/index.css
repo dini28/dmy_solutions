@@ -41,6 +41,7 @@ html[data-theme="light"] {
     --about-text-dark: #94a3b8;
     --about-border: #e2e8f0;
     --about-icon-bg: rgba(0, 0, 0, 0.05);
+    --about-icon-hover-bg: rgba(0, 0, 0, 0.08);
 
     /* Services variables */
     --services-bg: #f8fafc;
@@ -54,6 +55,8 @@ html[data-theme="light"] {
     --services-icon-bg: #f1f5f9;
     --services-tag-bg: rgba(0, 0, 0, 0.03);
     --services-tag-border: rgba(0, 0, 0, 0.05);
+    --services-tag-hover-border: rgba(0, 0, 0, 0.1);
+    --services-tag-hover-bg: rgba(0, 0, 0, 0.05);
     --services-shadow: rgba(0, 0, 0, 0.05);
 
     /* Process variables */
@@ -78,7 +81,10 @@ html[data-theme="light"] {
     --pricing-grid-color: rgba(0, 0, 0, 0.02);
     --pricing-toggle-bg: rgba(0, 0, 0, 0.03);
     --pricing-toggle-border: rgba(0, 0, 0, 0.08);
+    --pricing-toggle-active-bg: #ffffff;
     --pricing-spec-bg: rgba(0, 0, 0, 0.02);
+    --pricing-table-bg: rgba(255, 255, 255, 0.7);
+    --pricing-faq-open-bg: rgba(240, 253, 244, 0.7);
     --pricing-btn-bg: #0f172a;
     --pricing-btn-text: #ffffff;
 
@@ -92,7 +98,19 @@ html[data-theme="light"] {
     --contact-border-focus: #0f172a;
     --contact-btn-bg: #0f172a;
     --contact-btn-text: #ffffff;
+    --contact-btn-hover: #1e293b;
     --contact-placeholder: #a1a1aa;
+
+    /* Newsletter variables */
+    --newsletter-bg: #ffffff;
+    --newsletter-card-bg: #f8fafc;
+    --newsletter-text: #0f172a;
+    --newsletter-text-muted: #475569;
+    --newsletter-border: rgba(15, 23, 42, 0.06);
+    --newsletter-accent: #16a34a;
+    --newsletter-glow: rgba(22, 163, 74, 0.05);
+    --newsletter-placeholder: rgba(9, 9, 11, 0.4);
+    --newsletter-form-bg: rgba(0, 0, 0, 0.02);
 
     /* Footer variables */
     --footer-bg: #ffffff;

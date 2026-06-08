@@ -13,6 +13,8 @@
     --services-icon-bg: #1a1a1a;
     --services-tag-bg: rgba(255, 255, 255, 0.03);
     --services-tag-border: rgba(255, 255, 255, 0.05);
+    --services-tag-hover-border: rgba(255, 255, 255, 0.1);
+    --services-tag-hover-bg: rgba(255, 255, 255, 0.05);
     --services-shadow: rgba(255, 255, 255, 0.1);
 }
 
@@ -236,8 +238,8 @@
 }
 
 .service-card:hover .service-tag {
-    border-color: rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--services-tag-hover-border);
+    background: var(--services-tag-hover-bg);
 }
 
 /* CTA Button */

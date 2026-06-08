@@ -15,7 +15,10 @@
     --pricing-grid-color: rgba(255, 255, 255, 0.02);
     --pricing-toggle-bg: rgba(255, 255, 255, 0.03);
     --pricing-toggle-border: rgba(255, 255, 255, 0.08);
+    --pricing-toggle-active-bg: rgba(255, 255, 255, 0.05);
     --pricing-spec-bg: rgba(255, 255, 255, 0.02);
+    --pricing-table-bg: rgba(5, 5, 5, 0.5);
+    --pricing-faq-open-bg: rgba(15, 25, 18, 0.2);
     --pricing-btn-bg: var(--pricing-text);
     --pricing-btn-text: #000000;
 }
@@ -431,7 +434,7 @@
 }
 
 .estimator-inner {
-    background: rgba(10, 10, 10, 0.6);
+    background: var(--pricing-card-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--pricing-border);
@@ -539,7 +542,7 @@
     -webkit-appearance: none;
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--pricing-toggle-border);
     border-radius: 999px;
     outline: none;
     margin: 8px 0;
@@ -581,8 +584,8 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--pricing-toggle-bg);
+    border: 1px solid var(--pricing-toggle-border);
     padding: 4px;
     border-radius: 10px;
 }
@@ -601,7 +604,7 @@
 }
 
 .segment-btn.active {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--pricing-toggle-active-bg);
     color: var(--pricing-accent);
     border: 1px solid rgba(34, 197, 94, 0.25);
     box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.05);
@@ -609,7 +612,7 @@
 
 .segment-btn:hover:not(.active) {
     color: var(--pricing-text);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--pricing-toggle-bg);
 }
 
 /* Estimator Outputs Dashboard */
@@ -618,7 +621,7 @@
 }
 
 .output-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--pricing-spec-bg);
     border: 1px solid var(--pricing-border);
     border-radius: 16px;
     padding: 2.5rem;
@@ -759,7 +762,7 @@
     overflow-x: auto;
     border: 1px solid var(--pricing-border);
     border-radius: 16px;
-    background: rgba(5, 5, 5, 0.5);
+    background: var(--pricing-table-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
@@ -784,7 +787,7 @@
     font-size: 0.9rem;
     letter-spacing: 0.5px;
     color: var(--pricing-text);
-    background: rgba(255, 255, 255, 0.01);
+    background: var(--pricing-spec-bg);
 }
 
 .specs-table tbody tr {
@@ -792,7 +795,7 @@
 }
 
 .specs-table tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.01);
+    background-color: var(--pricing-spec-bg);
 }
 
 .specs-table tbody tr:last-child td {
@@ -814,7 +817,7 @@
    FAQ Section
    ========================================================================== */
 .faq-section {
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid var(--pricing-border);
     padding-top: 6rem;
     margin-bottom: 4rem;
 }
@@ -848,13 +851,13 @@
 }
 
 .faq-card:hover {
-    border-color: rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.02);
+    border-color: var(--pricing-border-hover);
+    background: var(--pricing-spec-bg);
 }
 
 .faq-card.open {
     border-color: rgba(34, 197, 94, 0.25);
-    background: rgba(15, 25, 18, 0.2);
+    background: var(--pricing-faq-open-bg);
 }
 
 .faq-question-btn {
@@ -898,6 +901,10 @@
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-card.open .faq-answer-container {
+    max-height: 200px;
 }
 
 .faq-answer-content {

@@ -4,11 +4,7 @@ import {
     Github,
     Linkedin,
     Twitter,
-    Send,
-    Check,
-    Loader2,
     ShieldCheck,
-    AlertCircle,
     ArrowUp,
     Globe,
     Activity,
@@ -34,10 +30,7 @@ const Footer = () => {
         return () => clearInterval(interval);
     }, [showMetrics]);
 
-    // Newsletter states
-    const [email, setEmail] = useState('');
-    const [subscribeStatus, setSubscribeStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-    const [errorMessage, setErrorMessage] = useState('');
+
 
     // Smooth scroll function for global sections
     const scrollToSection = (id: string) => {
@@ -71,33 +64,7 @@ const Footer = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const handleSubscribe = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!email) {
-            setSubscribeStatus('error');
-            setErrorMessage('Email address is required.');
-            return;
-        }
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            setSubscribeStatus('error');
-            setErrorMessage('Please enter a valid email.');
-            return;
-        }
 
-        setSubscribeStatus('loading');
-        setErrorMessage('');
-
-        try {
-            // Simulate API request latency
-            await new Promise((resolve) => setTimeout(resolve, 1500));
-            setSubscribeStatus('success');
-            setEmail('');
-        } catch {
-            setSubscribeStatus('error');
-            setErrorMessage('Subscription failed. Try again.');
-        }
-    };
 
     return (
         <>
@@ -122,43 +89,7 @@ const Footer = () => {
                                 </p>
                             </div>
 
-                            {/* Newsletter Form */}
-                            <div className="footer-newsletter">
-                                <h6>Subscribe to Updates</h6>
-                                <form onSubmit={handleSubscribe} className="newsletter-form">
-                                    <div className="input-group">
-                                        <input
-                                            type="email"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                            placeholder="Enter your email"
-                                            disabled={subscribeStatus === 'loading'}
-                                            aria-label="Email address for newsletter"
-                                        />
-                                        <button
-                                            type="submit"
-                                            disabled={subscribeStatus === 'loading'}
-                                            aria-label="Subscribe"
-                                        >
-                                            {subscribeStatus === 'loading' ? (
-                                                <Loader2 size={16} className="spinner" />
-                                            ) : (
-                                                <Send size={16} />
-                                            )}
-                                        </button>
-                                    </div>
-                                </form>
-                                {subscribeStatus === 'success' && (
-                                    <div className="newsletter-message success" role="alert">
-                                        <Check size={14} /> Subscription successful!
-                                    </div>
-                                )}
-                                {subscribeStatus === 'error' && (
-                                    <div className="newsletter-message error" role="alert">
-                                        <AlertCircle size={14} /> {errorMessage}
-                                    </div>
-                                )}
-                            </div>
+
 
                             {/* Interactive System Status */}
                             <div className="system-status-wrapper">

@@ -257,7 +257,7 @@ const Contact = () => {
                                 className="info-value info-link"
                                 aria-label="Send email to hello@dmysolutions.com"
                             >
-                                dmysolutions@outlook.com
+                                hello@dmysolutions.com
                             </a>
                         </div>
 

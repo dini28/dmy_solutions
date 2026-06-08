@@ -12,6 +12,7 @@
     --contact-error: #ef4444;
     --contact-btn-bg: var(--contact-text);
     --contact-btn-text: #000000;
+    --contact-btn-hover: #e4e4e7;
     --contact-placeholder: #3f3f46;
 }
 
@@ -158,7 +159,7 @@
 
 .submit-btn:hover:not(:disabled) {
     transform: translateX(5px);
-    background: #e4e4e7;
+    background: var(--contact-btn-hover);
 }
 
 .submit-btn:disabled {
