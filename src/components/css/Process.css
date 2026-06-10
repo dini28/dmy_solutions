@@ -231,6 +231,12 @@
 .meta-icon {
     font-size: 1rem;
     opacity: 0.8;
+    display: flex;
+    align-items: center;
+}
+
+.meta-icon-svg {
+    color: var(--process-accent);
 }
 
 .meta-text {

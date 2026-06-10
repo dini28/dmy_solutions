@@ -2,6 +2,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Projects from './components/Projects';
 import Newsletter from './components/Newsletter';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/" element={
             <>
               <Hero />
+              <Projects />
               <Newsletter />
             </>
           } />

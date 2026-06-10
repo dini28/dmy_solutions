@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 import './css/Process.css';
 
 const Process = () => {
@@ -111,7 +111,9 @@ const Process = () => {
                                 {/* Duration */}
                                 <div className="phase-meta">
                                     <div className="meta-item">
-                                        <span className="meta-icon">⏱</span>
+                                        <span className="meta-icon">
+                                            <Clock size={14} className="meta-icon-svg" aria-hidden="true" />
+                                        </span>
                                         <span className="meta-text">{item.duration}</span>
                                     </div>
                                 </div>

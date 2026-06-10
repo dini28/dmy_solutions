@@ -184,7 +184,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     opacity: 0;
     transform: translateY(30px);
     transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
@@ -224,6 +224,8 @@
     transition: opacity 0.3s;
     pointer-events: none;
     z-index: 0;
+    border-radius: inherit;
+    overflow: hidden;
 }
 
 .pricing-card:hover .card-glow {
@@ -281,6 +283,7 @@
 .price-display {
     display: flex;
     align-items: baseline;
+    flex-wrap: wrap;
     gap: 4px;
 }
 
@@ -302,6 +305,7 @@
     font-size: 0.9rem;
     color: var(--pricing-text-muted);
     margin-left: 4px;
+    white-space: nowrap;
 }
 
 /* Scoped Card Body */

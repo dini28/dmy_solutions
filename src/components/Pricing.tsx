@@ -307,6 +307,28 @@ const Pricing = () => {
         }
     };
 
+    const handleLockInBlueprint = () => {
+        const aiLabel = aiSophistication === 'none' ? 'None (Standard)' : aiSophistication === 'basic' ? 'LLM Wrapper' : 'Multi-Agent RAG';
+        const dbLabel = databaseScale === 'sqlite' ? 'Lightweight / SQLite' : databaseScale === 'sql' ? 'Secure Scaled API' : 'Global Sync Cluster';
+        const devOpsLabel = devOpsConfig === 'basic' ? 'Direct Hosting' : devOpsConfig === 'cicd' ? 'Automated CI/CD' : 'Terraform / SOC2';
+
+        const briefText = `[AUTO-CONFIGURED BLUEPRINT]\n` +
+            `- Screens/Views: ${viewsCount}\n` +
+            `- AI Sophistication: ${aiLabel}\n` +
+            `- Database & State: ${dbLabel}\n` +
+            `- DevOps & Security: ${devOpsLabel}\n` +
+            `- Est. Investment: $${currentEstimatedPrice.toLocaleString()} USD\n` +
+            `- Est. Development Time: ${currentEstimatedTimeline} Weeks\n\n` +
+            `We are interested in lock-in build parameters for discovery.`;
+
+        // Dispatch custom event to sync with Contact form state
+        const event = new CustomEvent('lock-blueprint', { detail: briefText });
+        window.dispatchEvent(event);
+
+        // Scroll down to the contact area
+        scrollToContact();
+    };
+
     const activeTiers = billingModel === 'project' ? projectTiers : retainerTiers;
 
     return (
@@ -413,7 +435,7 @@ const Pricing = () => {
                                             <span className="pricing-spec-value">{tier.specs.delivery}</span>
                                         </div>
                                         <div className="pricing-spec-item">
-                                            <span className="pricing-spec-label">Scope Scope</span>
+                                            <span className="pricing-spec-label">Scope</span>
                                             <span className="pricing-spec-value">{tier.specs.revisions}</span>
                                         </div>
                                         <div className="pricing-spec-item">
@@ -604,7 +626,7 @@ const Pricing = () => {
 
                                         <button
                                             className="cta-button primary"
-                                            onClick={scrollToContact}
+                                            onClick={handleLockInBlueprint}
                                             aria-label="Confirm estimated architecture"
                                         >
                                             Lock In This Scoped Blueprint

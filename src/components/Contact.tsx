@@ -43,6 +43,21 @@ const Contact = () => {
         return () => observer.disconnect();
     }, []);
 
+    // Listen to custom event from Pricing Scope Estimator
+    useEffect(() => {
+        const handleBlueprintLock = (e: Event) => {
+            const customEvent = e as CustomEvent<string>;
+            if (customEvent.detail) {
+                setFormData(prev => ({ ...prev, message: customEvent.detail }));
+                // Clear validation error for message if any
+                setErrors(prev => ({ ...prev, message: '' }));
+            }
+        };
+
+        window.addEventListener('lock-blueprint', handleBlueprintLock);
+        return () => window.removeEventListener('lock-blueprint', handleBlueprintLock);
+    }, []);
+
     // Validation
     const validateForm = () => {
         const newErrors: Errors = {};
